@@ -1,0 +1,27 @@
+name: Deploy to Vercel
+
+on:
+  push:
+    branches:
+      - main  # or any other branch you use for production
+
+jobs:
+  build-and-deploy:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Install Dependencies
+      run: npm install
+
+    - name: Run Build
+      run: npm run build
+
+    - name: Vercel Action
+      uses: amondnet/vercel-action@v20
+      with:
+        vercel-token: ${{ secrets.VERCEL_TOKEN }} # set this in your repo secrets
+        vercel-org-id: ${{ secrets.VERCEL_ORG_ID }} # set this in your repo secrets
+        vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }} # set this in your repo secrets
+        vercel-args: '--prod' # Deploy to production
